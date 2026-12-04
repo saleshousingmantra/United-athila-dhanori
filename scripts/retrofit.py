@@ -83,6 +83,10 @@ def inject_meta(h, url):
         add += f'<meta name="ICBM" content="{CFG["lat"]}, {CFG["lon"]}">\n'
     if CFG.get("lat") and url == "/" and "place:location:latitude" not in h:
         add += f'<meta property="place:location:latitude" content="{CFG["lat"]}">\n<meta property="place:location:longitude" content="{CFG["lon"]}">\n'
+    if 'hreflang="en-IN"' not in h:
+        cm = re.search(r'<link rel="canonical" href="([^"]*)">', h)
+        if cm:
+            add += f'<link rel="alternate" hreflang="en-IN" href="{cm.group(1)}">\n<link rel="alternate" hreflang="x-default" href="{cm.group(1)}">\n'
     if add:
         i = h.find('<link rel="canonical"')
         i = i if i >= 0 else h.find("</head>")
