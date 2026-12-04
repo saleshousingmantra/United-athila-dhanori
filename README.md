@@ -26,3 +26,6 @@ TODO: have the policy pages reviewed by a lawyer; add the operator's registered 
 
 ## 2026-11-28 keyword pages
 Run `python3 scripts/build_guides.py`, then `python3 scripts/kwpages.py .`, then `python3 scripts/retrofit.py .`. `kwpages.py` writes 21 keyword pages from `scripts/kwpages.json` (prices are 'onwards' because the cost sheet lists starting units). The thin guides were lengthened through the `EXTRA` dict in `build_guides.py` (guide length now averages about 557 words, minimum 511).
+
+## Guide depth (scripts/lengthen.py)
+`scripts/lengthen.py` adds fact-bound sections (wrapped in `<!--ext-->…<!--/ext-->`) to pages that were under 500 words, and `retrofit.py` runs it last so regenerated pages keep them. It is idempotent. Add text there, not by hand in the HTML, and never add a price, date or review that is not already on the site. The home FAQ has 9 questions, with matching FAQPage schema.
